@@ -1,0 +1,49 @@
+{
+  "name": "nova-browse",
+  "version": "0.1.0",
+  "private": true,
+  "description": "NovaBrowse - a lightweight, privacy-focused Electron browser",
+  "main": "main.js",
+  "type": "module",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder"
+  },
+  "build": {
+    "appId": "com.novabrowse.app",
+    "productName": "NovaBrowse",
+    "files": [
+      "**/*",
+      "!node_modules/.cache/**"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "artifactName": "NovaBrowse-${version}-Setup.${ext}"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Utility"
+    }
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.9",
+    "qrcode": "^1.5.4",
+    "readability": "^0.5.0"
+  },
+  "devDependencies": {
+    "electron": "^32.2.0",
+    "electron-builder": "^25.1.8",
+    "tailwindcss": "^3.4.14"
+  },
+  "browserslist": "last 2 chrome versions"
+}

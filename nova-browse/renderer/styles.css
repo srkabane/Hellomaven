@@ -1,0 +1,28 @@
+:root{--bg:#0f1115;--fg:#e8e8ea;--muted:#a1a1aa;--accent:#7c5cff;--panel:#161923;--border:#262a36;--radius:10px}
+:root.light{--bg:#f7f7fb;--fg:#141418;--muted:#565b66;--accent:#5b6bff;--panel:#ffffff;--border:#e6e8ef}
+*{box-sizing:border-box}
+html,body,.window{height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.4 Inter,ui-sans-serif,system-ui,Segoe UI,Roboto}
+button,input{color:inherit}
+button{background:transparent;border:1px solid var(--border);border-radius:8px;padding:6px 10px;color:var(--fg);cursor:pointer}
+button:hover{background:color-mix(in oklab, var(--panel) 80%, var(--bg))}
+.window{display:flex;flex-direction:column}
+.toolbar{display:flex;gap:12px;align-items:center;padding:10px;border-bottom:1px solid var(--border);background:linear-gradient(180deg,color-mix(in oklab, var(--panel) 60%, transparent),transparent)}
+.toolbar .left,.toolbar .right{display:flex;gap:8px;align-items:center}
+.toolbar .center{display:flex;align-items:center;gap:10px;flex:1}
+.tabs{display:flex;gap:6px;align-items:center;min-width:0}
+.tabs .tab{display:flex;gap:8px;align-items:center;padding:6px 10px;border:1px solid var(--border);border-radius:999px;background:var(--panel);max-width:240px;min-width:80px}
+.tabs .tab.active{outline:2px solid color-mix(in oklab, var(--accent) 50%, transparent)}
+.tabs .tab .title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.omnibox{flex:1}
+.omnibox input{width:100%;padding:8px 12px;border:1px solid var(--border);border-radius:999px;background:var(--panel)}
+.content{display:flex;flex:1;min-height:0}
+.sidebar{width:280px;border-right:1px solid var(--border);background:var(--panel)}
+.webviews{position:relative;flex:1;min-width:0}
+webview{display:block;width:100%;height:100%;border:none;border-radius:var(--radius);overflow:hidden;background:#fff}
+.split-container{display:grid;grid-template-columns:1fr 6px 1fr;gap:0;height:100%}
+#splitter{background:var(--border);cursor:col-resize}
+.hidden{display:none}
+.privacy-dashboard,.downloads,.quick-tools,.command-bar{position:absolute;right:16px;top:56px;background:var(--panel);border:1px solid var(--border);border-radius:12px;min-width:340px;max-width:460px;box-shadow:0 10px 30px rgba(0,0,0,.35);padding:12px}
+.notes{padding:10px}
+.note{border:1px solid var(--border);border-radius:10px;padding:8px;margin-bottom:8px;background:color-mix(in oklab, var(--panel) 80%, var(--bg))}
