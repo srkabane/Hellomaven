@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaBrowse</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="window">
+    <div class="toolbar" id="toolbar">
+      <div class="left">
+        <button id="btn-back" title="Back">⟵</button>
+        <button id="btn-forward" title="Forward">⟶</button>
+        <button id="btn-reload" title="Reload">⟳</button>
+      </div>
+      <div class="center">
+        <div class="tabs" id="tabs"></div>
+        <div class="omnibox">
+          <input id="address" placeholder="Search or enter address" />
+        </div>
+      </div>
+      <div class="right">
+        <button id="btn-home" title="Home">⌂</button>
+        <button id="btn-reader" title="Reader">📖</button>
+        <button id="btn-tts" title="Listen">🔊</button>
+        <button id="btn-privacy" title="Privacy">🛡️</button>
+        <button id="btn-tools" title="Tools">☰</button>
+        <button id="btn-theme" title="Theme">🌓</button>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="sidebar" id="notesSidebar"></div>
+      <div class="webviews">
+        <div id="splitContainer" class="split-container hidden">
+          <webview id="viewA" partition="persist:nova"></webview>
+          <div id="splitter"></div>
+          <webview id="viewB" partition="persist:nova"></webview>
+        </div>
+        <webview id="mainView" partition="persist:nova"></webview>
+      </div>
+    </div>
+
+    <div id="commandBar" class="command-bar hidden"></div>
+    <div id="privacyDashboard" class="privacy-dashboard hidden"></div>
+    <div id="downloads" class="downloads hidden"></div>
+    <div id="quickTools" class="quick-tools hidden"></div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="components/tabManager.js"></script>
+  <script src="components/notesSidebar.js"></script>
+  <script src="components/sessionManager.js"></script>
+  <script src="components/splitScreen.js"></script>
+  <script src="components/privacyDashboard.js"></script>
+  <script src="components/readerMode.js"></script>
+  <script src="components/quickToolsMenu.js"></script>
+  <script src="components/downloadManager.js"></script>
+  <script src="components/clipboardHistory.js"></script>
+  <script src="components/commandBar.js"></script>
+</body>
+</html>
